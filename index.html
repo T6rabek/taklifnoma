@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oxunjon & Bahora</title>
+    <link rel="icon" href="https://cdn.glitch.global/2148c983-d93a-4d2e-a463-4f8cf1e261ba/favicon.png?v=1730562419416" type="image/png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #d4af37; /* Gold */
+            --secondary-color: #ffffff; /* White */
+            --background-color: #1a1a1a; /* Dark Gray */
+            --text-color: #f0f0f0;
+            --font-heading: 'Great Vibes', cursive;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--background-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: transparent;
+            transition: background-color 0.4s ease;
+            padding: 15px 0;
+        }
+
+        header.scrolled {
+            background-color: rgba(26, 26, 26, 0.9);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 2.5em;
+            color: var(--primary-color);
+            font-weight: normal;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-size: 1em;
+            font-weight: 300;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a i {
+            margin-right: 8px;
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.8em;
+            color: var(--secondary-color);
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* --- General Section Styling --- */
+        section {
+            padding: 100px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 4em;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            font-weight: normal;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        /* --- Main Hero Section --- */
+        #main {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://cdn.glitch.global/2148c983-d93a-4d2e-a463-4f8cf1e261ba/image.png?v=1730562424705') no-repeat center center/cover;
+            justify-content: center;
+        }
+        
+        #main h1 {
+            font-family: var(--font-heading);
+            font-size: 7em;
+            font-weight: normal;
+            color: var(--secondary-color);
+            text-shadow: 0 0 20px rgba(0,0,0,0.5);
+            animation: fadeIn 2s ease-out;
+        }
+
+        /* --- Invitation Section --- */
+        #invitation {
+            background-color: #222;
+        }
+        
+        #invitation video {
+            width: 100%;
+            max-width: 800px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 3px solid var(--primary-color);
+            margin-top: 20px;
+            animation: zoomIn 1s ease-out;
+        }
+
+        /* --- Time Section --- */
+        #time {
+            background-color: var(--background-color);
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .countdown div {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--primary-color);
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1em;
+            font-weight: 300;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .countdown div:hover {
+            transform: translateY(-10px);
+            background-color: var(--primary-color);
+            color: var(--background-color);
+        }
+
+        .countdown span {
+            font-size: 3em;
+            font-weight: 600;
+            color: var(--secondary-color);
+            line-height: 1;
+        }
+        
+        .countdown div:hover span {
+            color: var(--background-color);
+        }
+
+        /* --- Location Section --- */
+        #location {
+            background-color: #222;
+        }
+        
+        #location iframe {
+            width: 90%;
+            max-width: 800px;
+            height: 450px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 3px solid var(--primary-color);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #111;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9em;
+            color: #aaa;
+        }
+
+        /* --- Audio Player --- */
+        audio {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 250px;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        
+        audio:hover {
+            opacity: 1;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: rgba(26, 26, 26, 0.98);
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100vh;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 20px 0;
+            }
+            
+            .nav-links a {
+                font-size: 1.5em;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            #main h1 {
+                font-size: 4em;
+            }
+            
+            .section-title {
+                font-size: 3em;
+            }
+
+            .countdown {
+                gap: 15px;
+            }
+            
+            .countdown div {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .countdown span {
+                font-size: 2em;
+            }
+            
+            audio {
+                width: 90%;
+                left: 5%;
+                bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <nav>
+            <div class="logo">Oxunjon & Bahora</div>
+            <ul class="nav-links">
+                <li><a href="#main"><i class="fa-solid fa-house"></i> Asosiy</a></li>
+                <li><a href="#invitation"><i class="fa-regular fa-calendar"></i> Taklifnoma</a></li>
+                <li><a href="#time"><i class="fa-regular fa-clock"></i> Vaqt</a></li>
+                <li><a href="#location"><i class="fa-solid fa-location-dot"></i> Manzil</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <section id="main">
+        <h1>Xush kelibsiz!</h1>
+    </section>
+
+    <section id="invitation">
+        <h2 class="section-title">Taklifnoma</h2>
+        <video muted loop autoplay playsinline>
+            <source src="https://cdn.glitch.me/2148c983-d93a-4d2e-a463-4f8cf1e261ba/video.mp4?v=1730562388178">
+            Your browser does not support the video tag.
+        </video>
+    </section>
+
+    <section id="time">
+        <h2 class="section-title">To'y bo'lganiga</h2>
+        <div class="countdown">
+            <div><span id="days">0</span> Kun</div>
+            <div><span id="hours">0</span> Soat</div>
+            <div><span id="minutes">0</span> Daqiqa</div>
+            <div><span id="seconds">0</span> Sekund</div>
+        </div>
+    </section>
+
+    <section id="location">
+        <h2 class="section-title">Manzil</h2>
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3072.298282928399!2d66.95315807663955!3d39.64214460233633!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f4d192003a23a31%3A0x899f579e0a2f447d!2sPlatan!5e0!3m2!1sen!2s" 
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </section>
+
+    <footer>
+        <p>© 2025 To'rabek. All rights reserved.</p>
+    </footer>
+
+    <audio src="https://cdn.glitch.global/2148c983-d93a-4d2e-a463-4f8cf1e261ba/music.mp3?v=1730562410738" autoplay loop controls></audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Countdown Timer Logic ---
+            const weddingDate = new Date("2024-11-15T00:00:00").getTime();
+
+            function updateElapsedTime() {
+                const now = new Date().getTime();
+                const timePassed = now - weddingDate;
+
+                if (timePassed < 0) {
+                    // This part can be enhanced if the wedding is in the future
+                    document.getElementById("days").innerText = '0';
+                    document.getElementById("hours").innerText = '0';
+                    document.getElementById("minutes").innerText = '0';
+                    document.getElementById("seconds").innerText = '0';
+                    return;
+                }
+
+                const days = Math.floor(timePassed / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timePassed % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timePassed % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timePassed % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = days;
+                document.getElementById("hours").innerText = hours;
+                document.getElementById("minutes").innerText = minutes;
+                document.getElementById("seconds").innerText = seconds;
+            }
+
+            setInterval(updateElapsedTime, 1000);
+            updateElapsedTime(); // Initial call
+
+            // --- Hamburger Menu Logic for Mobile ---
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            const navLinksItems = document.querySelectorAll('.nav-links a');
+
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+            
+            // Close menu when a link is clicked
+            navLinksItems.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                    }
+                });
+            });
+
+            // --- Header Scroll Effect ---
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
